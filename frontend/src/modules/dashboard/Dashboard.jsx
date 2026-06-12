@@ -9,7 +9,7 @@ export function Dashboard({ data }) {
   if (data.loading) return <section className="panel">数据加载中...</section>;
   if (data.error) return <section className="panel error-panel">{data.error}</section>;
 
-  const latestAlarms = data.alarms.slice(0, 3);
+  const latestAlarms = data.alarms.filter((alarm) => alarm.status !== "resolved").slice(0, 3);
   const latestLogs = data.logs.slice(0, 5);
 
   return (

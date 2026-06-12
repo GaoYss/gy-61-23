@@ -26,6 +26,11 @@ export const accessApi = {
   devices: () => request("/devices/").then(unwrapList),
   visitors: (status = "") => request(`/visitors/${status ? `?status=${status}` : ""}`).then(unwrapList),
   alarms: (status = "") => request(`/alarms/${status ? `?status=${status}` : ""}`).then(unwrapList),
+  updateAlarmStatus: (id, status, handledBy = "") =>
+    request(`/alarms/${id}/`, {
+      method: "PATCH",
+      body: JSON.stringify({ status, handled_by: handledBy, handled_at: new Date().toISOString() }),
+    }),
   doorLogs: (filters = {}) => {
     const params = new URLSearchParams();
     Object.entries(filters).forEach(([key, value]) => {
